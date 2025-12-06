@@ -1,6 +1,7 @@
 @use "../variables";
 
-.contacte-page {
+@layer components {
+  .contacte-page {
   background: variables.$bg-gradient;
   container-type: inline-size;
   container-name: contacte;
@@ -152,4 +153,5 @@ textarea.form-control {
       min-height: 14rem;
     }
   }
+}
 }

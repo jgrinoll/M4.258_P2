@@ -1,6 +1,7 @@
 @use "../variables";
 
-.poster {
+@layer components {
+  .poster {
   flex: 1;
   width: 100%;
   padding: 2rem 1rem;
@@ -279,4 +280,5 @@
       }
     }
   }
+}
 }

@@ -1,12 +1,14 @@
 @use "../variables";
 
-.uoc-title {
-  font-family: variables.$font-family-serif;
-  font-size: 24px;
-  font-weight: 700;
-  color: variables.$uoc-corporate;
+@layer components {
+  .uoc-title {
+    font-family: variables.$font-family-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: variables.$uoc-corporate;
 
-  @media (min-width: variables.$mq-min-width) {
-    font-size: 36px;
+    @media (min-width: variables.$mq-min-width) {
+      font-size: 36px;
+    }
   }
 }

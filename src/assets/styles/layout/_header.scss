@@ -1,13 +1,15 @@
 @use "../variables";
 
-#header {
-  display: flex;
-  align-items: center;
-  padding: 1rem;
-  background-color: variables.$uoc-masterbrand;
+@layer patterns {
+  #header {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    background-color: variables.$uoc-masterbrand;
 
-  @media (max-width: variables.$mq-min-width) {
-    flex-direction: column;
-    text-align: center;
+    @media (max-width: variables.$mq-min-width) {
+      flex-direction: column;
+      text-align: center;
+    }
   }
 }

@@ -1,6 +1,7 @@
 @use "../variables";
 
-.bg-gradient {
+@layer components {
+  .bg-gradient {
   background: variables.$bg-gradient;
   container-type: inline-size;
   container-name: oradors-container;
@@ -62,4 +63,5 @@
   .orador-img {
     height: 300px;
   }
+}
 }

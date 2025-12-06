@@ -3,6 +3,8 @@
  * Do not include SCSS code in this file.
  */
 
+@layer reset, defaults, patterns, components, utilities, overrides;
+
 /**
  * Import dependencies
  */

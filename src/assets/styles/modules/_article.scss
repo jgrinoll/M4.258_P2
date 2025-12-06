@@ -1,6 +1,7 @@
 @use "../variables";
 
-.article-page {
+@layer components {
+  .article-page {
   margin: 2rem auto;
   padding: 2rem 3rem;
   border-radius: 8px;
@@ -222,19 +223,15 @@
 }
 
 @supports (display: grid) {
-  .article-content {
-    section:has(.row) {
-      @media (min-width: variables.$mq-min-width) {
-        .row {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 2rem;
-        }
+  @media (min-width: variables.$mq-min-width) {
+    .article-content section:has(.row) .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
 
-        .col-md-6 {
-          max-width: 100%;
-        }
-      }
+    .article-content section:has(.row) .col-md-6 {
+      max-width: 100%;
     }
   }
 }
@@ -307,4 +304,5 @@
   .article-figure img {
     border-radius: 12px;
   }
+}
 }
