@@ -1,0 +1,101 @@
+<main class="contacte-page flex-fill">
+  <div class="contacte-container">
+    <div class="contacte-wrapper">
+      <header class="contacte-header">
+        <h1 class="contacte-title">Contacta amb nosaltres</h1>
+        <p class="contacte-subtitle">
+          Tens algun dubte sobre les jornades o vols compartir alguna recepta tradicional? 
+          Omple el formulari i ens posarem en contacte amb tu el més aviat possible.
+        </p>
+      </header>
+
+      <form  
+        class="contacte-form"
+      >
+        <div class="form-group">
+          <label for="nom" class="form-label">Nom complet *</label>
+          <input
+            type="text"
+            class="form-control"
+            id="nom"
+            name="nom"
+            required
+            placeholder="El teu nom"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email" class="form-label">Correu electrònic *</label>
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            name="email"
+            required
+            placeholder="exemple@uoc.edu"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="telefon" class="form-label">Telèfon</label>
+          <input
+            type="tel"
+            class="form-control"
+            id="telefon"
+            name="telefon"
+            placeholder="+34 600 000 000"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="assumpte" class="form-label">Assumpte *</label>
+          <select class="form-select" id="assumpte" name="assumpte" required>
+            <option value="">Selecciona un assumpte</option>
+            <option value="informacio">Informació general</option>
+            <option value="inscripcio">Inscripció a les jornades</option>
+            <option value="oradors">Consulta sobre oradors</option>
+            <option value="receptes">Compartir receptes</option>
+            <option value="colaboracio">Col·laboració</option>
+            <option value="altres">Altres</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="missatge" class="form-label">Missatge *</label>
+          <textarea
+            class="form-control"
+            id="missatge"
+            name="missatge"
+            rows="6"
+            required
+            placeholder="Escriu aquí el teu missatge..."
+          ></textarea>
+        </div>
+
+        <div class="form-group form-check">
+          <input
+            type="checkbox"
+            class="form-check-input"
+            id="privacitat"
+            name="privacitat"
+            required
+          />
+          <label class="form-check-label" for="privacitat">
+            He llegit i accepto la política de privacitat *
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary btn-submit">
+            Enviar missatge
+          </button>
+          <button type="reset" class="btn btn-secondary btn-reset">
+            Esborrar
+          </button>
+        </div>
+
+        <p class="form-required-note">* Camps obligatoris</p>
+      </form>
+    </div>
+  </div>
+</main>
