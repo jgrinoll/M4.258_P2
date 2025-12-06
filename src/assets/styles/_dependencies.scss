@@ -16,4 +16,8 @@
 @use '../../../node_modules/@fortawesome/fontawesome-free/scss/solid' as fa-solid;
 @use '../../../node_modules/@fortawesome/fontawesome-free/scss/brands' as fa-brands;
 @import "variables";
+
+$primary: $uoc-corporate;
+$secondary: #5d4e37;
+
 @import "bootstrap/scss/bootstrap";

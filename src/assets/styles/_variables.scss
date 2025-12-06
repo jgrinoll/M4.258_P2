@@ -9,3 +9,6 @@ $uoc-masterbrand: #73edff;
 $uoc-bg: functions.adjust-lightness($uoc-masterbrand, 70%);
 $mq-min-width: 728px;
 $content-max-width: 1040px;
+$primary: $uoc-corporate;
+$secondary: #5d4e37;
+$bg-gradient: linear-gradient(135deg, #fff5e6 0%, #ffe4cc 100%);
