@@ -1,66 +1,18 @@
 @use "../variables";
 
 .contacte-page {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  justify-content: center;
   background: variables.$bg-gradient;
-  padding-block: clamp(2rem, 5dvh, 4rem);
-}
-
-.contacte-container {
-  container-type: inline-size;
-  container-name: contacte;
-  width: min(95%, 1200px);
-  margin-inline: auto;
-}
-
-.contacte-wrapper {
-  padding: clamp(1.5rem, 4cqi, 3rem);
 }
 
 .contacte-header {
-  padding: clamp(2rem, 4cqi, 3rem) clamp(1rem, 2cqi, 2rem);
-  border-radius: 4px 4px 0 0;
-  text-align: center;
   background: linear-gradient(135deg, variables.$uoc-corporate 0%, #000056 100%);
-  margin-block-end: clamp(2rem, 5cqi, 3rem);
-}
 
-.contacte-title {
-  font-size: clamp(2rem, 5cqi, 3rem);
-  font-weight: 700;
-  color: #fff;
-  margin-block-end: 1rem;
-}
-
-.contacte-subtitle {
-  font-size: clamp(1rem, 2.5cqi, 1.25rem);
-  line-height: 1.6;
-  color: #fff;
-  max-width: 70ch;
-  margin-inline: auto;
-  opacity: 0.95;
-}
-
-.contacte-form {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1rem, 3cqi, 1.5rem);
-  max-width: 800px;
-  margin-inline: auto;
-}
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  @supports (background: linear-gradient(135deg, color(display-p3 0 0 0.47) 0%, color(display-p3 0 0 0.34) 100%)) {
+    background: linear-gradient(135deg, color(display-p3 0 0 0.47) 0%, color(display-p3 0 0 0.34) 100%);
+  }
 }
 
 .form-label {
-  font-size: clamp(0.9rem, 2cqi, 1rem);
-  font-weight: 600;
   color: variables.$secondary;
 
   @supports (color: color(display-p3 1 1 1)) {
@@ -70,101 +22,42 @@
 
 .form-control,
 .form-select {
-  padding: clamp(0.6rem, 2cqi, 0.8rem);
-  border: 2px solid #e8dcc8;
-  border-radius: 4px;
-  font-size: clamp(0.95rem, 2cqi, 1rem);
-  background: #fff;
   transition: all 0.3s ease;
-
-  &:focus {
-    outline: none;
-    border-color: variables.$uoc-corporate;
-    box-shadow: 0 0 0 3px rgb(0 0 120 / 10%);
-
-    @supports (box-shadow: 0 0 0 3px color(display-p3 0 0 0.47 / 10%)) {
-      box-shadow: 0 0 0 3px color(display-p3 0 0 0.47 / 10%);
-    }
-  }
-
-  &::placeholder {
-    color: #999;
-  }
 
   @supports (background-color: color(display-p3 1 1 1)) {
     background: color(display-p3 1 1 1);
+  }
+
+  @supports (box-shadow: 0 0 0 3px color(display-p3 0 0 0.47 / 10%)) {
+    &:focus {
+      box-shadow: 0 0 0 3px color(display-p3 0 0 0.47 / 10%);
+    }
   }
 }
 
 textarea.form-control {
   resize: vertical;
-  min-height: clamp(8rem, 20cqi, 12rem);
-  font-family: inherit;
-}
-
-.form-check {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding-block: 0.5rem;
+  min-height: 12rem;
 }
 
 .form-check-input {
-  width: 1.25rem;
-  height: 1.25rem;
-  margin-block-start: 0.125rem;
-  border: 2px solid #d4a574;
-  cursor: pointer;
+  border-width: 2px;
+  border-color: #d4a574;
 
   &:checked {
-    background-color: variables.$uoc-corporate;
-    border-color: variables.$uoc-corporate;
-
     @supports (background-color: color(display-p3 1 1 1)) {
       background-color: color(display-p3 0 0 0.47);
       border-color: color(display-p3 0 0 0.47);
     }
   }
-
-  &:focus {
-    box-shadow: 0 0 0 3px rgb(0 0 120 / 10%);
-  }
 }
 
-.form-check-label {
-  font-size: clamp(0.85rem, 2cqi, 0.95rem);
-  line-height: 1.5;
-  color: #666;
-  cursor: pointer;
-}
-
-.form-actions {
-  display: flex;
-  gap: clamp(0.75rem, 2cqi, 1rem);
-  flex-wrap: wrap;
-  margin-block-start: clamp(0.5rem, 2cqi, 1rem);
-}
-
-.btn-submit,
-.btn-reset {
-  flex: 1 1 auto;
-  padding: clamp(0.75rem, 2.5cqi, 1rem) clamp(1.5rem, 4cqi, 2.5rem);
+.btn-primary {
   border: none;
-  border-radius: 50px;
-  box-shadow: 0 4px 15px rgb(0 0 0 / 15%);
-  font-size: clamp(1rem, 2cqi, 1.125rem);
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  min-width: clamp(120px, 20cqi, 150px);
-}
-
-.btn-submit {
-  color: #fff;
   background: linear-gradient(135deg, variables.$uoc-corporate 0%, #000056 100%);
 
   &:hover {
-    box-shadow: 0 6px 20px rgb(0 0 0 / 25%);
+    box-shadow: 0 0.375rem 1.25rem rgb(0 0 0 / 25%);
     transform: translateY(-2px);
   }
 
@@ -173,53 +66,23 @@ textarea.form-control {
   }
 }
 
-.btn-reset {
+.btn-secondary {
   color: variables.$secondary;
-  background: #f8f9fa;
+  background-color: #e9ecef;
+  border-color: #d3d9df;
 
-  &:hover {
-    box-shadow: 0 6px 20px rgb(0 0 0 / 15%);
+  &:hover,
+  &:focus {
+    color: variables.$secondary;
     background: #e8dcc8;
+    border-color: #d4a574;
     transform: translateY(-2px);
   }
 
   @supports (background-color: color(display-p3 1 1 1)) {
-    background: color(display-p3 0.973 0.976 0.98);
-
-    &:hover {
+    &:hover,
+    &:focus {
       background: color(display-p3 0.91 0.863 0.784);
     }
-  }
-}
-
-.form-required-note {
-  font-size: clamp(0.8rem, 1.8cqi, 0.9rem);
-  color: #666;
-  margin-block-start: 0.5rem;
-  font-style: italic;
-}
-
-@container contacte (width < 768px) {
-  .contacte-wrapper {
-    padding: clamp(1rem, 3cqi, 1.5rem);
-  }
-
-  .form-actions {
-    flex-direction: column;
-
-    .btn-submit,
-    .btn-reset {
-      width: 100%;
-    }
-  }
-}
-
-@media (width <= 576px) {
-  .contacte-title {
-    font-size: clamp(1.5rem, 8dvw, 2rem);
-  }
-
-  .contacte-subtitle {
-    font-size: clamp(0.9rem, 4dvw, 1.1rem);
   }
 }
