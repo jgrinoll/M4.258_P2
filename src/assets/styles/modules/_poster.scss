@@ -5,6 +5,8 @@
   width: 100%;
   padding: 2rem 1rem;
   background: variables.$bg-gradient;
+  container-type: inline-size;
+  container-name: poster-container;
 }
 
 .poster-grid {
@@ -245,6 +247,35 @@
       .poster-cta {
         grid-column: 1 / -1;
         grid-row: 7;
+      }
+    }
+  }
+
+  @container poster-container (width < 600px) {
+    .poster-grid {
+      gap: 0.75rem;
+      padding: 1rem;
+
+      .poster-title h1 {
+        font-size: 1.5rem;
+      }
+
+      .poster-feature h2 {
+        font-size: 1.15rem;
+      }
+    }
+  }
+
+  @container poster-container (width >= 900px) {
+    .poster-grid {
+      gap: 2rem;
+
+      .poster-image {
+        min-height: 280px;
+      }
+
+      .poster-button {
+        padding: 1.25rem 3rem;
       }
     }
   }

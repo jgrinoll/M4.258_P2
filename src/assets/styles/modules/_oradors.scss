@@ -2,12 +2,16 @@
 
 .bg-gradient {
   background: variables.$bg-gradient;
+  container-type: inline-size;
+  container-name: oradors-container;
 }
 
 .orador-card {
   flex: 1 1 300px;
   max-width: 320px;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  container-type: inline-size;
+  container-name: card;
 
   &:hover {
     box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 15%) !important;
@@ -28,5 +32,34 @@
 @media (width <= 768px) {
   .orador-img {
     height: 240px;
+  }
+}
+
+@container card (width < 280px) {
+  .card-body {
+    padding: 0.75rem;
+  }
+
+  .card-title {
+    font-size: 1rem;
+  }
+
+  .card-text {
+    font-size: 0.85rem;
+  }
+
+  .orador-img {
+    height: 200px;
+  }
+}
+
+@container oradors-container (width >= 1200px) {
+  .orador-card {
+    flex: 1 1 340px;
+    max-width: 360px;
+  }
+
+  .orador-img {
+    height: 300px;
   }
 }

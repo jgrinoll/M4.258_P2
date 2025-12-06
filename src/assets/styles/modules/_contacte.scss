@@ -2,6 +2,13 @@
 
 .contacte-page {
   background: variables.$bg-gradient;
+  container-type: inline-size;
+  container-name: contacte;
+}
+
+.contacte-wrapper {
+  container-type: inline-size;
+  container-name: form-wrapper;
 }
 
 .contacte-header {
@@ -83,6 +90,66 @@ textarea.form-control {
     &:hover,
     &:focus {
       background: color(display-p3 0.91 0.863 0.784);
+    }
+  }
+}
+
+@container contacte (width < 500px) {
+  .contacte-header {
+    padding: 2rem 1.5rem;
+
+    h1 {
+      font-size: 1.75rem;
+    }
+
+    p {
+      font-size: 1rem;
+    }
+  }
+
+  .btn-lg {
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+  }
+}
+
+@container form-wrapper (width < 400px) {
+  form {
+    max-width: 100%;
+
+    .mb-3,
+    .mb-md-4 {
+      margin-bottom: 1rem !important;
+    }
+
+    .form-label {
+      font-size: 0.9rem;
+    }
+
+    .form-control,
+    .form-select {
+      font-size: 0.9rem;
+    }
+  }
+}
+
+@container contacte (width >= 800px) {
+  .contacte-header {
+    padding: 3rem 4rem;
+
+    h1 {
+      font-size: 3rem;
+    }
+  }
+
+  form {
+    .form-control,
+    .form-select {
+      padding: 0.75rem 1rem;
+    }
+
+    textarea.form-control {
+      min-height: 14rem;
     }
   }
 }
