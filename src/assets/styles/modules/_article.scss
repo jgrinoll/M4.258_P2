@@ -1,0 +1,262 @@
+@use "../variables";
+
+.article-page {
+  margin: 2rem auto;
+  padding: 2rem 3rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+  background-color: #fff;
+  max-width: 900px;
+
+  @supports (display: grid) {
+    @media (min-width: variables.$mq-min-width) {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: variables.$mq-min-width) {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+}
+
+.article-header {
+  border-bottom: 3px solid variables.$primary;
+  padding-bottom: 1.5rem;
+}
+
+.article-title {
+  font-family: variables.$font-family-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  color: variables.$primary;
+  margin-bottom: 0.5rem;
+}
+
+.article-meta {
+  font-size: 0.95rem;
+  
+  .author {
+    font-weight: 600;
+    color: variables.$secondary;
+  }
+}
+
+.article-content {
+  line-height: 1.8;
+  color: #333;
+
+  :is(p, li) {
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+  }
+
+  :where(h2, h3, h4) {
+    font-family: variables.$font-family-serif;
+    color: variables.$primary;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+}
+
+.article-lead {
+  margin: 2rem 0;
+  font-size: 1.2rem;
+  color: variables.$secondary;
+  border-left: 4px solid variables.$primary;
+  padding-left: 1.5rem;
+}
+
+.article-figure {
+  margin: 3rem 0;
+  text-align: center;
+
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+  }
+
+  &:has(img:hover) {
+    img {
+      transform: scale(1.02);
+      box-shadow: 0 8px 24px rgb(0 0 0 / 15%);
+    }
+  }
+
+  figcaption {
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 0.75rem;
+    font-style: italic;
+  }
+}
+
+.article-blockquote {
+  position: relative;
+  margin: 3rem 0;
+  padding: 2rem 2.5rem;
+  border-radius: 0 8px 8px 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-left: 5px solid variables.$primary;
+  font-style: italic;
+
+  &::before {
+    position: absolute;
+    top: -10px;
+    left: 15px;
+    font-family: variables.$font-family-serif;
+    font-size: 4rem;
+    line-height: 1;
+    color: variables.$primary;
+    opacity: 0.3;
+    content: '"';
+  }
+
+  p {
+    position: relative;
+    font-family: variables.$font-family-serif;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: variables.$primary;
+    z-index: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .blockquote-footer {
+    margin-top: 1rem;
+    font-size: 1rem;
+    font-style: normal;
+    color: variables.$secondary;
+
+    &::before {
+      content: "- ";
+    }
+
+    cite {
+      font-style: italic;
+    }
+  }
+}
+
+.article-section:has(.article-list) {
+  margin: 2rem 0;
+  padding: 2rem;
+  border-radius: 8px;
+  background: #fafbfc;
+}
+
+.article-list {
+  list-style: none;
+  padding-left: 0;
+
+  li {
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 0.75rem;
+
+    &::before {
+      position: absolute;
+      left: 0.5rem;
+      font-size: 1.2rem;
+      line-height: 1.5;
+      color: variables.$primary;
+      content: "▪";
+    }
+
+    strong {
+      color: variables.$primary;
+    }
+  }
+}
+
+.article-note {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #e7f3ff 0%, #d0e9ff 100%);
+  border-left: 4px solid #06c;
+
+  h3 {
+    font-size: 1.1rem;
+    color: #06c;
+    margin-top: 0;
+  }
+
+  p {
+    margin-bottom: 0;
+    color: #333;
+  }
+}
+
+.article-footer {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 2px solid #e9ecef;
+
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: variables.$primary;
+  }
+}
+
+.article-share {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.article-content section:has(blockquote) {
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+}
+
+.article-content :is(.row, .col-md-6):has(.article-list) {
+  margin-bottom: 1.5rem;
+}
+
+@supports (display: grid) {
+  .article-content {
+    section:has(.row) {
+      @media (min-width: variables.$mq-min-width) {
+        .row {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 2rem;
+        }
+
+        .col-md-6 {
+          max-width: 100%;
+        }
+      }
+    }
+  }
+}
+
+@media (width <= 768px) {
+  .article-page {
+    margin: 0.5rem;
+    padding: 1rem;
+  }
+
+  .article-title {
+    font-size: 2rem;
+  }
+
+  .article-blockquote {
+    margin: 2rem 0;
+    padding: 1.5rem;
+
+    p {
+      font-size: 1.1rem;
+    }
+  }
+
+  .article-list li {
+    font-size: 0.95rem;
+  }
+}
