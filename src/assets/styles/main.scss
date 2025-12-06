@@ -1,0 +1,44 @@
+/**
+ * Use this file to import partials.
+ * Do not include SCSS code in this file.
+ */
+
+/**
+ * Import dependencies
+ */
+@use "dependencies";
+
+/**
+* Import bases
+*/
+@use "base/base";
+
+/**
+ * Import layouts
+ * It's a best practice to use a different partial for each page
+ */
+@use "layout/header";
+@use "layout/footer";
+@use "layout/grid";
+
+/** 
+* Import modules
+*/
+@use "modules/logo";
+@use "modules/title";
+@use "modules/nav";
+@use "modules/image-card";
+
+/** 
+* Import states
+*/
+@use "state/state";
+
+/** 
+* Import modules
+*/
+@use "theme/theme";
+
+/**
+ * Do NOT include anything else in this file!
+ */
