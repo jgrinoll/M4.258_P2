@@ -128,7 +128,7 @@
     box-shadow: 0 4px 15px rgb(0 0 0 / 20%);
     font-size: 1.125rem;
     font-weight: 600;
-    color: #fff;
+    color: #fff !important; /* !important per sobreescriure estils de bootstrap, que queden fora de les layers*/
     text-decoration: none;
     background: linear-gradient(135deg, variables.$uoc-corporate 0%, #000056 100%);
     transition: all 0.3s ease;
