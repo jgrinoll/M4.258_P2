@@ -1,5 +1,7 @@
 @use "../variables";
 
+@layer reset, defaults, patterns, components, utilities, overrides;
+
 @layer reset {
   * {
     box-sizing: border-box;
